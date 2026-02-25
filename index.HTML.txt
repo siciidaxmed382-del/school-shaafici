@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nidaamka Xadirinta Iskuulka</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com"></script>
+    <script src="https://www.gstatic.com"></script>
+</head>
+<body>
+
+<div class="container">
+    <h1>🏫 Nidaamka Xadirinta Ardayda</h1>
+
+    <!-- Qaybta Diwaangelinta -->
+    <div class="card">
+        <h3>📝 Diwaangeli Arday Cusub</h3>
+        <div class="input-group">
+            <input type="number" id="rollNo" placeholder="Lambarka (1, 2, 3...)">
+            <input type="text" id="studentName" placeholder="Magaca Ardayga">
+            <button onclick="registerStudent()">Diiwaangeli</button>
+        </div>
+    </div>
+
+    <!-- Qaybta Xadirinta Maanta -->
+    <div class="card">
+        <h3>📅 Xadirinta Maanta: <span id="currentDate"></span></h3>
+        <div id="attendanceList">
+            <!-- Halkan waxaa soo geli doona liiska ardayda -->
+        </div>
+    </div>
+
+    <!-- Qaybta Warbixinta (Report) -->
+    <div class="card">
+        <h3>📊 Warbixinta Guud (Waalidka)</h3>
+        <table id="reportTable">
+            <thead>
+                <tr>
+                    <th>Nr</th>
+                    <th>Magaca</th>
+                    <th>Joogay</th>
+                    <th>Maqnaa</th>
+                </tr>
+            </thead>
+            <tbody id="reportData"></tbody>
+        </table>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

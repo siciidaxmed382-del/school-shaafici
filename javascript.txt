@@ -1,0 +1,78 @@
+// Firebase Configuration (Ku beddel xogtaada Firebase)
+const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+    databaseURL: "https://YOUR_PROJECT_ID-default-rtdb.firebaseio.com",
+    projectId: "YOUR_PROJECT_ID",
+    storageBucket: "YOUR_PROJECT_ID.appspot.com",
+    messagingSenderId: "YOUR_SENDER_ID",
+    appId: "YOUR_APP_ID"
+};
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+
+const today = new Date().toISOString().split('T')[0];
+document.getElementById('currentDate').innerText = today;
+
+// 1. Diiwaangelinta Ardayga
+function registerStudent() {
+    const roll = document.getElementById('rollNo').value;
+    const name = document.getElementById('studentName').value;
+
+    if(roll && name) {
+        db.ref('students/' + roll).set({
+            name: name,
+            roll: roll,
+            presentCount: 0,
+            absentCount: 0
+        });
+        alert("Ardayga waa la diwaangeliyey!");
+    }
+}
+
+// 2. Soo saarista liiska xadirinta
+db.ref('students').on('value', (snapshot) => {
+    const list = document.getElementById('attendanceList');
+    const report = document.getElementById('reportData');
+    list.innerHTML = "";
+    report.innerHTML = "";
+
+    snapshot.forEach((child) => {
+        const student = child.val();
+        
+        // Liiska xadirinta
+        list.innerHTML += `
+            <div class="student-row">
+                <span>${student.roll}. ${student.name}</span>
+                <div>
+                    <button class="btn-present" onclick="mark('${student.roll}', 'present')">Present</button>
+                    <button class="btn-absent" onclick="mark('${student.roll}', 'absent')">Absent</button>
+                </div>
+            </div>
+        `;
+
+        // Warbixinta Guud
+        report.innerHTML += `
+            <tr>
+                <td>${student.roll}</td>
+                <td>${student.name}</td>
+                <td style="color:green"><b>${student.presentCount}</b></td>
+                <td style="color:red"><b>${student.absentCount}</b></td>
+            </tr>
+        `;
+    });
+});
+
+// 3. Xadirinta (Present/Absent)
+function mark(roll, status) {
+    const ref = db.ref('students/' + roll);
+    ref.once('value').then((snapshot) => {
+        const data = snapshot.val();
+        if(status === 'present') {
+            ref.update({ presentCount: (data.presentCount || 0) + 1 });
+        } else {
+            ref.update({ absentCount: (data.absentCount || 0) + 1 });
+        }
+    });
+}
